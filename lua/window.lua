@@ -1,0 +1,23 @@
+local buf = vim.api.nvim_create_buf(false, true)
+
+local M = {
+	config =  {
+		anchor = "SE",
+		vertical = true,
+		width = 50,
+	},
+
+	buffer = buf,
+}
+
+-- str should be an array where each new element represents a new line.
+-- a\nb\n == { "a", "b" }
+function M.writeString(str)
+	vim.api.nvim_buf_set_lines(buf, 0, -1, false, str)
+end
+
+function M.createWindow()
+	vim.api.nvim_open_win(buf, false, M.config)
+end
+
+return M
