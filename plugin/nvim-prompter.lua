@@ -14,3 +14,5 @@ end
 local function createWindow()
 	vim.api.nvim_open_win(buf, false, winConfig)
 end
+
+vim.print("hello")
