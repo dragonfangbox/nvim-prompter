@@ -1,4 +1,5 @@
 local window = require "window"
 local api = require "api"
+local config = require "config"
 
-vim.print("hello from Nvim-prompter!")
+vim.print(config.checkForConfig())
