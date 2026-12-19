@@ -4,6 +4,7 @@ local M = {
 	config = {
 		provider = "",
 		api_key = "",
+		test = "",
 	}
 }
 
@@ -18,6 +19,7 @@ end
 local function closeConfig()
 	if M.configFile ~= nil then
 		io.close(M.configFile)
+		M.configFile = nil
 	end
 end
 
@@ -60,11 +62,11 @@ end
 
 function M.addEntry(key, value)
 	local config = openConfig("w")
-	
-	-- todo
+
+	config:seek("end")
+	config:write(key .. "=" .. value)
 
 	closeConfig()
 end
-
 
 return M
