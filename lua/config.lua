@@ -4,15 +4,11 @@ local M = {
 	config = {
 		provider = "",
 		api_key = "",
-		test = "",
 	}
 }
 
 local function openConfig(access)
-	if M.configFile == nil then
-		M.configFile = io.open("config", access)
-	end
-
+	M.configFile = io.open("config", access)
 	return M.configFile
 end
 
@@ -24,7 +20,7 @@ local function closeConfig()
 end
 
 function M.checkForConfig()
-	local config = openConfig("r")
+	local config = openConfig("w")
 	if config == nil then
 		return false
 	end
@@ -35,7 +31,7 @@ function M.checkForConfig()
 end
 
 function M.createConfig()
-	local config = openConfig("w")
+	local config = assert(openConfig("w"), "Config is NIL")
 
 	if not M.checkForConfig() then
 		config:write("")
@@ -45,7 +41,7 @@ function M.createConfig()
 end
 
 function M.parseConfig()
-	local config = openConfig("r")
+	local config = assert(openConfig("r"), "Config is NIL")
 
 	for line in config:lines() do
 		for k, _ in pairs(M.config) do
@@ -61,7 +57,7 @@ function M.parseConfig()
 end
 
 function M.addEntry(key, value)
-	local config = openConfig("w")
+	local config = assert(openConfig("a"), "Config is NIL")
 
 	config:seek("end")
 	config:write(key .. "=" .. value)
