@@ -2,8 +2,16 @@ local M = {
 	config = {}
 }
 
+local default = {
+	provider = "openrouter",
+	api_key = "",
+	model = "free"
+}
+
 function M.setup(opts)
-	vim.print("hi")
+	local opts = opts or {}
+
+	M.config = vim.tbl_deep_extend('force', default, opts)
 end
 
 return M
