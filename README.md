@@ -8,3 +8,6 @@ Prompt from inside neovim!
 - local Ollama
 - Claude
 - ChatGPT
+
+### TODO
+- show the setup() function usage in the README
