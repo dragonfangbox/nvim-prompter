@@ -1,5 +1,4 @@
 # nvim-prompter
----
 Prompt from inside neovim!
 
 ## Supported API's
