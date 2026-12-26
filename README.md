@@ -1,10 +1,10 @@
 # nvim-prompter
 Prompt from inside neovim!
 
-## Supported API's
+## Supported APIs
 - Openrouter
 
-## Planned API's
+## Planned APIs
 - local Ollama
 - Claude
 - ChatGPT
