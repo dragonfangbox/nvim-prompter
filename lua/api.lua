@@ -25,15 +25,11 @@ local M = {
 
 local function test(obj)
 	vim.print(obj.stderr)
-	vim.print(obj.stdout)
+	local json = vim.json.decode(obj.stdout)
+	vim.print(json.choices[1].message.content)
 end
 
 function M.openrouterArgs(prompt)
-	local args = [[
-		https://openrouter.ai/api/v1/chat/completions
-	    -H "Content-Type: application/json" 
-		-H "Authorization: Bearer "]] .. config.api_key
-
 	local json = vim.json.encode({
 		model = "openrouter/" .. config.model,
 		messages = {
