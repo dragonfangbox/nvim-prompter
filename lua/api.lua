@@ -1,27 +1,11 @@
 local config = require("nvim-prompter").config
+-- later, each window will hold its chat history. use the window's history 
+-- for the "messages" field in the json
+-- local window = require("window")
 
 local M = {
 
 }
-
---[[
-	code to turn a lua dict into json, example here is used to request from openrouter,
-	along with this URL and these 2 headers:
-		URL: https://openrouter.ai/api/v1/chat/completions 
-	    -H "Content-Type: application/json" 
-		-H "Authorization: Bearer $OPENROUTER_API_KEY"
-		
-	local json = vim.json.encode({
-		model = "openrouter/" .. config.model,
-		messages = {
-			{
-				role = "user",
-				content = prompt,
-			}
-		},
-	})
-
---]]
 
 local function test(obj)
 	vim.print(obj.stderr)
@@ -40,19 +24,14 @@ function M.openrouterArgs(prompt)
 		},
 	})
 
-	vim.system({
+	return {
 		"curl",
-		"-fsSL",
+		"-FsSl",
 		"https://openrouter.ai/api/v1/chat/completions",
 	    "-H", "Content-Type: application/json",
 		"-H", "Authorization: Bearer " .. config.api_key,
-		"-d", json},
-		{ text = true, stderr = true}, test)
+		"-d", json
+		}
 end
-
-function M.curl(url, exit_fn)
-	vim.system({"curl", "-fsSL", url}, { text = true, stderr = false }, exit_fn)
-end
-
 
 return M
