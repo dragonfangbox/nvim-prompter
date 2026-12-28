@@ -8,6 +8,7 @@ local M = {
 	},
 
 	buffer = buf,
+	history = {},
 }
 
 -- str should be an array where each new element represents a new line.
@@ -16,8 +17,9 @@ function M.writeString(str)
 	vim.api.nvim_buf_set_lines(buf, 0, -1, false, str)
 end
 
-function M.createWindow()
+function M.openWindow()
 	vim.api.nvim_open_win(buf, false, M.config)
 end
+
 
 return M
