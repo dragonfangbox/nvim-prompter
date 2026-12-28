@@ -1,4 +1,4 @@
-local config = require("nvim-prompter").config
+local config = require("config")
 local window = require("window")
 
 local M = {

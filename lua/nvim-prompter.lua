@@ -1,6 +1,6 @@
-local M = {
-	config = {}
-}
+local config = require("config")
+
+local M = {}
 
 local default = {
 	provider = "openrouter",
@@ -12,7 +12,9 @@ local default = {
 function M.setup(opts)
 	local opts = opts or {}
 
-	M.config = vim.tbl_deep_extend('force', default, opts)
+	options = vim.tbl_deep_extend('force', default, opts)
+
+	config.setup(options)
 end
 
 return M

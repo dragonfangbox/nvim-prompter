@@ -48,11 +48,13 @@ function M.displayHistory()
 		local entry = M.history.messages[i]
 		local content = entry.content
 		content = splitString(content)
+		if content ~= nil then
+			table.insert(content, 1, entry.role)
+			M.appendString({role})
+			M.appendString(content)
+		end
 
-		table.insert(content, 1, entry.role)
 
-		M.appendString({role})
-		M.appendString(content)
 	end
 end
 
