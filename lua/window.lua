@@ -4,8 +4,13 @@ local buf = vim.api.nvim_create_buf(false, true)
 vim.api.nvim_set_option_value("filetype", "markdown", {
 	buf = buf,
 })
+vim.api.nvim_buf_set_name(buf, "Prompter")
 
 local function splitString(str)
+	if str == nil then
+		return nil
+	end
+
 	local lines = {}
 
 	for line in (str .. "\n"):gmatch("(.-)\n") do
@@ -24,7 +29,7 @@ local M = {
 	},
 
 	buffer = buf,
-	history = history.new("TESTING")
+	history = history.new()
 }
 
 -- str should be an array where each new element represents a new line.
@@ -34,13 +39,13 @@ function M.appendString(str)
 end
 
 function M.openWindow()
-	vim.api.nvim_open_win(M.buffer, false, M.config)
+	win = vim.api.nvim_open_win(M.buffer, false, M.config)
+	vim.api.nvim_set_option_value("wrap", true, { win = win })
 end
 
 function M.displayHistory()
 	for i in ipairs(M.history.messages) do
 		local entry = M.history.messages[i]
-
 		local content = entry.content
 		content = splitString(content)
 

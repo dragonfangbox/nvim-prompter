@@ -1,4 +1,4 @@
-local config = require("nvim-prompter")
+local config = require("nvim-prompter").config
 
 local M = {}
 
@@ -18,12 +18,18 @@ function M.new()
 		if user then
 			table.insert(self.messages, {role = "user", content = text})
 		else
-			table.insert(self.messages, {role = "system", content = text})
+			table.insert(self.messages, {role = "assistant", content = text})
 		end
 	end
 
 	function self.clear()
-		self.messages = {}
+		self.messages = {
+			{
+				role = "system",
+				content = config.systemPrompt
+			},
+		}
+
 	end
 
 	return self
