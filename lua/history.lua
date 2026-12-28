@@ -1,23 +1,24 @@
+local config = require("nvim-prompter")
+
 local M = {}
 
 function M.new()
 	local self = {
 		messages = {
-			-- test history
 			{
-				role = "user",
-				content = "How many r's are in strawberry???",
+				role = "system",
+				content = config.systemPrompt
 			},
 		}
 	}
 
 	--@param user bool
 	--@param text string
-	function self.appendHistory(user, text)
+	function self.append(user, text)
 		if user then
-			table.insert(self.history, {role = "user", content = text,})
+			table.insert(self.messages, {role = "user", content = text})
 		else
-			table.insert(self.history, {role = "system", content = text,})
+			table.insert(self.messages, {role = "system", content = text})
 		end
 	end
 

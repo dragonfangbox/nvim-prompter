@@ -5,7 +5,8 @@ local M = {
 local default = {
 	provider = "openrouter",
 	api_key = "",
-	model = "free"
+	model = "free",
+	systemPrompt = "",
 }
 
 function M.setup(opts)

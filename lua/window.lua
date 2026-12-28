@@ -1,6 +1,20 @@
 local history = require("history")
 
 local buf = vim.api.nvim_create_buf(false, true)
+vim.api.nvim_set_option_value("filetype", "markdown", {
+	buf = buf,
+})
+
+local function splitString(str)
+	local lines = {}
+
+	for line in (str .. "\n"):gmatch("(.-)\n") do
+		table.insert(lines, line)
+	end
+
+	return lines
+end
+
 
 local M = {
 	config =  {
@@ -23,8 +37,18 @@ function M.openWindow()
 	vim.api.nvim_open_win(M.buffer, false, M.config)
 end
 
-function M.writeHistory()
+function M.displayHistory()
+	for i in ipairs(M.history.messages) do
+		local entry = M.history.messages[i]
 
+		local content = entry.content
+		content = splitString(content)
+
+		table.insert(content, 1, entry.role)
+
+		M.appendString({role})
+		M.appendString(content)
+	end
 end
 
 

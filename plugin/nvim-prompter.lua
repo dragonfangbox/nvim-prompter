@@ -9,4 +9,4 @@ local api = require("api")
 
 vim.api.nvim_create_user_command('PrompterOpenWin', window.openWindow, {})
 
---api.sendRequest(window.history.messages)
+api.sendRequest(window.history.messages)

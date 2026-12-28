@@ -5,12 +5,6 @@ local M = {
 
 }
 
-local function test(obj)
-	vim.print(obj.stderr)
-	local json = vim.json.decode(obj.stdout)
-	vim.print(json.choices[1].message.content)
-end
-
 local function openrouterArgs(history)
 	local json = vim.json.encode({
 		model = "openrouter/" .. config.model,
@@ -27,6 +21,25 @@ local function openrouterArgs(history)
 		}
 end
 
+local function handleResponse(obj)
+--	print(obj.code)
+--	print(obj.signal)
+--	print(obj.stdout)
+--	print(obj.stderr)
+
+	if obj.code ~= 0 then
+		return nil
+	end
+
+	local json = vim.json.decode(obj.stdout)
+
+	local response = json.choices[1].message.content
+
+	window.history.append(false, response)
+
+	vim.schedule(window.displayHistory)
+end
+
 local apiDict = {
 	openrouter = openrouterArgs,
 }
@@ -35,7 +48,7 @@ function M.sendRequest(history)
 	local provider = apiDict[config.provider]
 
 	if provider then
-		vim.system(provider(history), {silent = true}, test)
+		vim.system(provider(history), {silent = true}, handleResponse)
 	end
 end
 
