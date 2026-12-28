@@ -10,17 +10,21 @@ local M = {
 	},
 
 	buffer = buf,
-	history = history.new()
+	history = history.new("TESTING")
 }
 
 -- str should be an array where each new element represents a new line.
 -- a\nb\n == { "a", "b" }
 function M.appendString(str)
-	vim.api.nvim_buf_set_lines(buf, 0, -1, false, str)
+	vim.api.nvim_buf_set_lines(M.buffer, 0, -1, false, str)
 end
 
 function M.openWindow()
-	vim.api.nvim_open_win(buf, false, M.config)
+	vim.api.nvim_open_win(M.buffer, false, M.config)
+end
+
+function M.writeHistory()
+
 end
 
 

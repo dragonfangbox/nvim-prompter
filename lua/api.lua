@@ -1,5 +1,5 @@
 local config = require("nvim-prompter").config
--- local window = require("window")
+local window = require("window")
 
 local M = {
 
@@ -11,22 +11,15 @@ local function test(obj)
 	vim.print(json.choices[1].message.content)
 end
 
--- later, each window will hold its chat history. use the window's history 
--- for the "messages" field in the json
-local function openrouterArgs(prompt)
+local function openrouterArgs(history)
 	local json = vim.json.encode({
 		model = "openrouter/" .. config.model,
-		messages = {
-			{
-				role = "user",
-				content = prompt,
-			},
-		},
+		messages = history,
 	})
 
 	return {
 		"curl",
-		"-FsSL",
+		"-fsSL",
 		"https://openrouter.ai/api/v1/chat/completions",
 	    "-H", "Content-Type: application/json",
 		"-H", "Authorization: Bearer " .. config.api_key,
@@ -38,11 +31,11 @@ local apiDict = {
 	openrouter = openrouterArgs,
 }
 
-function M.sendRequest(x)
+function M.sendRequest(history)
 	local provider = apiDict[config.provider]
 
 	if provider then
-		vim.system(provider(x), {silent = true}, test)
+		vim.system(provider(history), {silent = true}, test)
 	end
 end
 
