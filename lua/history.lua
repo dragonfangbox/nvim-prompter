@@ -7,7 +7,7 @@ function M.new()
 
 	--@param user bool
 	--@param text string
-	function self.addHistory(user, text)
+	function self.appendHistory(user, text)
 		if user then
 			table.insert(M.history, {role = "user", content = text,})
 		else
