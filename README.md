@@ -11,3 +11,4 @@ Prompt from inside neovim!
 
 ### TODO
 - show the setup() function usage in the README
+- create a nice UX and UI
