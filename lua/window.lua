@@ -35,7 +35,11 @@ local M = {
 -- str should be an array where each new element represents a new line.
 -- a\nb\n == { "a", "b" }
 function M.appendString(str)
-	vim.api.nvim_buf_set_lines(M.buffer, 0, -1, false, str)
+	vim.api.nvim_buf_set_lines(M.buffer, -1, -1, false, str)
+end
+
+function M.clearBuffer()
+	vim.api.nvim_buf_set_lines(M.buffer, 0, -1, false, {})
 end
 
 function M.openWindow()
@@ -44,6 +48,8 @@ function M.openWindow()
 end
 
 function M.displayHistory()
+	M.clearBuffer()
+
 	for i in ipairs(M.history.messages) do
 		local entry = M.history.messages[i]
 		local content = entry.content
@@ -52,6 +58,7 @@ function M.displayHistory()
 			table.insert(content, 1, entry.role)
 			M.appendString({role})
 			M.appendString(content)
+			M.appendString({" "})
 		end
 
 

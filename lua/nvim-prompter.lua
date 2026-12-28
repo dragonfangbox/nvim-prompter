@@ -7,6 +7,7 @@ local default = {
 	api_key = "",
 	model = "free",
 	systemPrompt = "",
+	stream = false,
 }
 
 function M.setup(opts)

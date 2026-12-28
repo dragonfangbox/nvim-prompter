@@ -8,6 +8,7 @@ local M = {
 local function openrouterArgs(history)
 	local json = vim.json.encode({
 		model = "openrouter/" .. config.model,
+--		stream = true,
 		messages = history,
 	})
 
