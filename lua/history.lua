@@ -7,7 +7,7 @@ function M.new()
 		messages = {
 			{
 				role = "system",
-				content = config.systemPrompt
+				content = config.system_prompt
 			},
 		}
 	}
@@ -26,7 +26,7 @@ function M.new()
 		self.messages = {
 			{
 				role = "system",
-				content = config.systemPrompt
+				content = config.system_prompt
 			},
 		}
 

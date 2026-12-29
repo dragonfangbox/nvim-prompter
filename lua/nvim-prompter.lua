@@ -6,7 +6,7 @@ local default = {
 	provider = "openrouter",
 	api_key = "",
 	model = "free",
-	systemPrompt = "",
+	system_prompt = "",
 	stream = false,
 }
 
