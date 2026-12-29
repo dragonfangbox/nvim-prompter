@@ -1,6 +1,21 @@
 # nvim-prompter
 Prompt from inside neovim!
 
+## Configuration
+```lua
+--[[
+    in your neovim config, after installing nvim-prompter 
+    with your favorite package manager:
+]]
+require("nvim-prompter".setup({
+        provider = "openrouter/chatgpt/ollama",
+        api_key = "supersecretapikey",
+        model = "free",
+        system_prompt = "You are a helpful assistant",
+        stream = false,
+    }))
+```
+
 ## Supported APIs
 - Openrouter
 
@@ -10,7 +25,6 @@ Prompt from inside neovim!
 - ChatGPT
 
 ### TODO
-- show the setup() function usage in the README
 - create a nice UX and UI
 - add the ability to insert files into a prompt
 - add streaming
