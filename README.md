@@ -7,13 +7,13 @@ Prompt from inside neovim!
     in your neovim config, after installing nvim-prompter 
     with your favorite package manager:
 ]]
-require("nvim-prompter".setup({
+require("nvim-prompter").setup({
         provider = "openrouter/chatgpt/ollama",
         api_key = "supersecretapikey",
         model = "free",
         system_prompt = "You are a helpful assistant",
         stream = false,
-    }))
+    })
 ```
 
 ## Supported APIs
