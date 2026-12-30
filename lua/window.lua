@@ -1,16 +1,32 @@
 local history = require("history")
 
-local buf = vim.api.nvim_create_buf(false, true)
+local buf = vim.api.nvim_create_buf(false, false)
+-- configure the buffer
 vim.api.nvim_set_option_value("filetype", "markdown", {
 	buf = buf,
 })
+
+vim.api.nvim_set_option_value("buftype", "acwrite", {
+    buf = buf,
+})
+
+vim.api.nvim_set_option_value("bufhidden", "hide", {
+    buf = buf,
+})
+
+vim.api.nvim_set_option_value("swapfile", false, {
+    buf = buf,
+})
+
 vim.api.nvim_buf_set_name(buf, "Prompter")
 
-local ns = vim.api.nvim_create_namespace("prompt")
+local ns = vim.api.nvim_create_namespace("")
 
 local function splitString(str)
 	if str == nil then
 		return nil
+	elseif type(str) == "table" then
+		return str
 	end
 
 	local lines = {}
@@ -31,15 +47,16 @@ local M = {
 		style = "minimal",
 	},
 
+	window = -1,
 	buffer = buf,
 	namespace = ns,
-	history = history.new()
+	history = history.new(),
+	cursor_pos = {0, 0},
 }
 
--- str should be an array where each new element represents a new line.
--- a\nb\n == { "a", "b" }
 function M.appendString(str)
-	vim.api.nvim_buf_set_lines(M.buffer, -1, -1, false, str)
+	local newStr = splitString(str)
+	vim.api.nvim_buf_set_lines(M.buffer, -1, -1, false, newStr)
 end
 
 function M.clearBuffer()
@@ -49,22 +66,35 @@ end
 function M.openWindow()
 	win = vim.api.nvim_open_win(M.buffer, false, M.config)
 	vim.api.nvim_set_option_value("wrap", true, { win = win })
+
+	M.window = win
 end
 
-function M.displayHistory()
+function M.refreshHistory()
+	if vim.api.nvim_win_is_valid(M.window) then
+		M.cursor_pos = vim.api.nvim_win_get_cursor(M.window)
+	end
+
 	M.clearBuffer()
+
 
 	for i in ipairs(M.history.messages) do
 		local entry = M.history.messages[i]
-		local content = splitString(entry.content)
 
-		if content ~= nil then
-			table.insert(content, 1, entry.role)
-			M.appendString({role})
-			M.appendString(content)
-			M.appendString({" "})
+		if entry.content ~= nil then
+			M.appendString(entry.role)
+			M.appendString(entry.content)
+			M.appendString("")
 		end
 	end
+
+	if vim.api.nvim_win_is_valid(M.window) then
+		vim.api.nvim_win_set_cursor(M.window, M.cursor_pos)
+	end
+
+	M.appendString("user")
+	-- blank line for the extmark to be positioned at
+	M.appendString("")
 
 	M.setPromptHighlight()
 end
@@ -76,11 +106,10 @@ function M.setPromptHighlight()
 
 	local mark = vim.api.nvim_buf_set_extmark(
 		M.buffer,
-		M.namespace, 
-		lineCount - 1, 
-		0, 
+		M.namespace,
+		lineCount - 1,
+		0,
 		{
-			strict = true,
 			end_right_gravity = true,
 			right_gravity = false,
 			end_row = lineCount - 1,
@@ -92,20 +121,26 @@ end
 function M.getPrompt()
 	local marks = vim.api.nvim_buf_get_extmarks(M.buffer, M.namespace, 0, -1, { details = true, })
 
-	for _, mark in pairs(marks) do
-		local _, row, col, details = unpack(mark)
-		
-		if details.end_row and details.end_col then
+	for i in ipairs(marks) do
+		local mark = marks[i]
+
+		local row = mark[2]
+		local col = mark[3]
+		local details = mark[4]
+
+		if details.end_row and details.end_col and details.end_row >= row and details.end_col >= col then
 			local prompt = vim.api.nvim_buf_get_text(
-				M.buffer, 
-				row, 
-				col, 
-				details.end_row, 
-				details.end_col, 
+				M.buffer,
+				row,
+				col,
+				details.end_row,
+				details.end_col,
 				{})
 
-			return prompt
+			return table.concat(prompt, "\n")
 		end
+
+		return nil
 	end
 end
 

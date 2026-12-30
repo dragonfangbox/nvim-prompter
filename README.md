@@ -25,6 +25,6 @@ require("nvim-prompter").setup({
 - ChatGPT
 
 ### TODO
-- create a nice UX and UI
+- make it so blank lines in the prompt get highlighted
 - add the ability to insert files into a prompt
 - add streaming
